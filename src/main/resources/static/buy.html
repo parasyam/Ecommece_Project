@@ -9,11 +9,25 @@
 <h2>Buy Product</h2>
 
 <form action="http://localhost:8080/customers/buy" method="post">
-    <input type="text" name="customerName" placeholder="Customer Name"><br>
-    <input type="text" name="productName" placeholder="Product Name"><br>
-    <input type="number" name="quantity" placeholder="Quantity"><br>
+    <input type="text" name="customerName" placeholder="Customer Name" required><br>
+
+    <input type="text" id="productName" name="productName" readonly><br>
+
+    <input type="number" name="quantity" placeholder="Quantity" required><br>
+
     <button type="submit">Buy</button>
 </form>
+
+<script>
+// get product name from URL
+const params = new URLSearchParams(window.location.search);
+const product = params.get("product");
+
+// auto-fill product field
+if (product) {
+    document.getElementById("productName").value = product;
+}
+</script>
 
 <a href="index.html">Back</a>
 

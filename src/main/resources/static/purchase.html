@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Purchase List</title>
+</head>
+<body>
+
+<h2>Purchase List</h2>
+
+<button onclick="loadPurchases()">Load Purchases</button>
+
+<table border="1" id="purchaseTable">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Customer Name</th>
+            <th>Product Name</th>
+            <th>Category</th>
+            <th>Quantity</th>
+            <th>Purchase Date</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<script>
+function loadPurchases() {
+    fetch("http://localhost:8080/purchase")
+        .then(response => response.json())
+        .then(data => {
+            let table = document.querySelector("#purchaseTable tbody");
+            table.innerHTML = "";
+
+            data.forEach(p => {
+                let row = `
+                    <tr>
+                        <td>${p.id}</td>
+                        <td>${p.customerName}</td>
+                        <td>${p.productName}</td>
+                        <td>${p.category}</td>
+                        <td>${p.quantity}</td>
+                        <td>${p.purchaseDate}</td>
+                    </tr>
+                `;
+                table.innerHTML += row;
+            });
+        });
+}
+</script>
+
+</body>
+</html>

@@ -37,6 +37,12 @@ public class CustomerService {
 
 	public String buyProduct(String customerName, String productName, int qty) {
 
+		if (qty <= 0) {
+			return "Invalid quantity";
+		}
+		if (customerName == null || customerName.isEmpty()) {
+			return "Invalid customer";
+		}
 		Product product = productRepo.findByName(productName);
 		if (product == null) {
 			return "Product not found";

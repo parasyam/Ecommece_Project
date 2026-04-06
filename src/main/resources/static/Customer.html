@@ -8,12 +8,35 @@
 
 <h2>Add Customer</h2>
 
-<form action="http://localhost:8080/customers" method="post">
-    <input type="text" name="name" placeholder="Customer Name"><br>
-    <button type="submit">Add</button>
-</form>
+<input type="text" id="name" placeholder="Customer Name"><br><br>
+<input type="text" id="mobile" placeholder="Mobile Number"><br><br>
+<input type="text" id="email" placeholder="Email"><br><br>
 
-<a href="index.html">Back</a>
+<button onclick="addCustomer()">Add</button>
+
+<script>
+function addCustomer() {
+    const customer = {
+        name: document.getElementById("name").value,
+        mobileNumber: document.getElementById("mobile").value,
+        email: document.getElementById("email").value
+    };
+
+    fetch("http://localhost:8080/customers", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(customer)
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert("Customer added successfully!");
+        console.log(data);
+    })
+    .catch(err => console.error(err));
+}
+</script>
 
 </body>
 </html>

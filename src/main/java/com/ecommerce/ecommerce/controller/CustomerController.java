@@ -36,4 +36,5 @@ public class CustomerController {
 
 		return service.buyProduct(customerName, productName, quantity);
 	}
+
 }

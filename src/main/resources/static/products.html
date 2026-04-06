@@ -10,20 +10,45 @@
 
 <button onclick="loadProducts()">Load Products</button>
 
-<ul id="list"></ul>
+<table border="1" id="productTable">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Quantity</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+</table>
 
 <script>
 function loadProducts() {
     fetch("http://localhost:8080/products")
     .then(res => res.json())
     .then(data => {
-        let list = document.getElementById("list");
-        list.innerHTML = "";
+        let table = document.getElementById("tableBody");
+        table.innerHTML = "";
+
         data.forEach(p => {
-            let item = `<li>${p.name} - ${p.category} - ${p.quantity}</li>`;
-            list.innerHTML += item;
+            let row = `
+                <tr>
+                    <td>${p.name}</td>
+                    <td>${p.category}</td>
+                    <td>${p.quantity}</td>
+                    <td>
+                        <button onclick="buyProduct('${p.name}')">Buy</button>
+                    </td>
+                </tr>
+            `;
+            table.innerHTML += row;
         });
     });
+}
+
+// redirect to buy page with product name
+function buyProduct(productName) {
+    window.location.href = `buy.html?product=${productName}`;
 }
 </script>
 
